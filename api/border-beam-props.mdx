@@ -1,0 +1,105 @@
+---
+title: "BorderBeam component props and attributes reference"
+description: "Complete reference for all BorderBeam props — size, colorVariant, theme, strength, active, brightness, saturation, and lifecycle callbacks."
+---
+
+The `BorderBeam` component accepts all standard `HTMLDivElement` attributes in addition to the props below. It renders a wrapper `<div>` that overlays animated beam layers on top of your content.
+
+## Props
+
+<ParamField path="children" type="ReactNode" required>
+  The content to wrap with the border beam effect. The beam layers are absolutely positioned around these children.
+</ParamField>
+
+<ParamField path="size" type="'sm' | 'md' | 'line'" default="'md'">
+  Size and style preset for the beam effect.
+  - `sm` — Compact glow for small elements like icon buttons (tuned for ~70×36px)
+  - `md` — Full border glow for cards and larger containers (default)
+  - `line` — Bottom-only traveling glow with breathe and spike animations, ideal for search bars and inputs
+</ParamField>
+
+<ParamField path="colorVariant" type="'colorful' | 'mono' | 'ocean' | 'sunset'" default="'colorful'">
+  Color palette for the beam effect.
+  - `colorful` — Full rainbow spectrum with hue-shift animation
+  - `mono` — Monochromatic grayscale (automatically sets `staticColors` to `true`)
+  - `ocean` — Blue and purple tones
+  - `sunset` — Warm orange, yellow, and red tones
+</ParamField>
+
+<ParamField path="theme" type="'dark' | 'light' | 'auto'" default="'dark'">
+  Adapts beam and glow colors for the background.
+  - `dark` — Optimized for dark backgrounds
+  - `light` — Optimized for light backgrounds
+  - `auto` — Reads `prefers-color-scheme` and updates dynamically when the user changes their OS theme
+</ParamField>
+
+<ParamField path="active" type="boolean" default="true">
+  Whether the animation is playing. Setting to `false` triggers a 0.5-second fade-out. Setting back to `true` triggers a 0.6-second fade-in.
+</ParamField>
+
+<ParamField path="strength" type="number" default="1">
+  Overall opacity of the effect (0–1). Only affects the beam, glow, and bloom layers — not the children. Use `0.4`–`0.7` for subtle secondary cards.
+</ParamField>
+
+<ParamField path="duration" type="number" default="1.96 (border/sm) | 2.4 (line)">
+  Animation cycle duration in seconds. Controls how fast the beam travels around or across the element. The fade-in/fade-out timing is separate and not affected by this prop.
+</ParamField>
+
+<ParamField path="brightness" type="number" default="1.3">
+  Brightness multiplier applied to the glow effect via CSS `filter: brightness()`.
+</ParamField>
+
+<ParamField path="saturation" type="number" default="1.2 (dark) | 0.96 (light)">
+  Saturation multiplier applied to the glow effect via CSS `filter: saturate()`. Defaults differ by theme — per-size defaults are defined in `sizeThemePresets`.
+</ParamField>
+
+<ParamField path="hueRange" type="number" default="30">
+  Hue rotation range in degrees for the hue-shift animation. For the `line` size, this is automatically capped to `13` degrees regardless of the value passed.
+</ParamField>
+
+<ParamField path="staticColors" type="boolean" default="false">
+  Disable the hue-shift animation. Colors remain fixed at their base values. Automatically set to `true` when `colorVariant="mono"`.
+</ParamField>
+
+<ParamField path="borderRadius" type="number">
+  Override the border radius in pixels. When omitted, the component auto-detects the `border-radius` of the first child element using `getComputedStyle`. Falls back to the size preset default if detection fails.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class name applied to the wrapper `<div>`.
+</ParamField>
+
+<ParamField path="style" type="CSSProperties">
+  Additional inline styles applied to the wrapper `<div>`. The `--beam-strength` CSS custom property is set internally via this mechanism.
+</ParamField>
+
+<ParamField path="onActivate" type="() => void">
+  Callback fired when the fade-in animation completes (i.e., when the beam becomes fully visible after `active` is set to `true`).
+</ParamField>
+
+<ParamField path="onDeactivate" type="() => void">
+  Callback fired when the fade-out animation completes (i.e., when the beam becomes fully hidden after `active` is set to `false`).
+</ParamField>
+
+In addition to the above, all standard `HTMLDivElement` attributes (such as `id`, `data-*`, `aria-*`, `onMouseEnter`, etc.) are forwarded to the wrapper div via `...props`.
+
+## Example
+
+```tsx
+import { BorderBeam } from 'border-beam';
+
+<BorderBeam
+  size="md"
+  colorVariant="ocean"
+  theme="dark"
+  strength={0.8}
+  duration={2.5}
+  brightness={1.4}
+  active={isHighlighted}
+  onDeactivate={() => setIsHighlighted(false)}
+>
+  <div style={{ padding: 32, borderRadius: 16, background: '#0f172a' }}>
+    Content
+  </div>
+</BorderBeam>
+```

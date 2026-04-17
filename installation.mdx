@@ -1,0 +1,102 @@
+---
+title: "Install Border Beam: setup guide for React projects"
+description: "Add Border Beam to any React 18+ project with npm, yarn, or pnpm. The package ships ESM and CJS builds with full TypeScript types included."
+---
+
+Border Beam is published to npm as `border-beam`. Install it once and import the component directly — no CSS file imports, no provider wrappers, and no configuration required.
+
+## Install the package
+
+<CodeGroup>
+
+```bash npm
+npm install border-beam
+```
+
+```bash yarn
+yarn add border-beam
+```
+
+```bash pnpm
+pnpm add border-beam
+```
+
+</CodeGroup>
+
+## Peer dependencies
+
+Border Beam requires React 18 or later. Both `react` and `react-dom` must be installed in your project.
+
+```bash
+npm install react@^18 react-dom@^18
+```
+
+<Info>
+  If you are already on React 18+, you do not need to reinstall. Run `npm ls react` to confirm your installed version.
+</Info>
+
+## Import the component
+
+Use a named import or the default import — both resolve to the same component:
+
+```typescript
+// Named import (recommended)
+import { BorderBeam } from 'border-beam';
+
+// Default import
+import BorderBeam from 'border-beam';
+```
+
+## All named exports
+
+The following exports are available from the `border-beam` package:
+
+```typescript
+import {
+  // Component
+  BorderBeam,
+
+  // TypeScript types
+  BorderBeamProps,
+  BorderBeamSize,
+  BorderBeamTheme,
+  BorderBeamColorVariant,
+  SizeConfig,
+  ThemeColors,
+
+  // Runtime values
+  sizePresets,
+  sizeThemePresets,
+  themeColors,       // deprecated
+} from 'border-beam';
+```
+
+| Export | Kind | Description |
+|--------|------|-------------|
+| `BorderBeam` | Component | The animated border beam component. |
+| `BorderBeamProps` | Type | Full prop interface for `BorderBeam`. |
+| `BorderBeamSize` | Type | `'sm' \| 'md' \| 'line'` |
+| `BorderBeamTheme` | Type | `'dark' \| 'light' \| 'auto'` |
+| `BorderBeamColorVariant` | Type | `'colorful' \| 'mono' \| 'ocean' \| 'sunset'` |
+| `SizeConfig` | Type | Shape of a size preset configuration object. |
+| `ThemeColors` | Type | Shape of a theme color configuration object. |
+| `sizePresets` | Object | Runtime size preset values keyed by `BorderBeamSize`. |
+| `sizeThemePresets` | Object | Runtime size-and-theme color values. |
+| `themeColors` | Object | **Deprecated.** Use `sizeThemePresets` instead. |
+
+<Warning>
+  `themeColors` is deprecated and may be removed in a future release. Use `sizeThemePresets` for theme color values.
+</Warning>
+
+## ESM and CJS builds
+
+The package ships a dual build:
+
+- **ESM** — `dist/index.es.js` (used by bundlers like Vite, webpack, and Rollup via the `import` condition)
+- **CJS** — `dist/index.cjs.js` (used by Node.js `require` via the `require` condition)
+
+TypeScript definitions are at `dist/index.d.ts` and are included automatically. You do not need `@types/border-beam`.
+
+<Note>
+  `border-beam` is marked `"sideEffects": false` in its `package.json`. Bundlers can safely tree-shake any unused exports.
+</Note>

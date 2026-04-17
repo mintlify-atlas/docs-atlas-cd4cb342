@@ -1,0 +1,123 @@
+---
+title: "Border Beam TypeScript types and exported interfaces"
+description: "Reference for every TypeScript type exported from border-beam, including prop interfaces, union types, configuration shapes, and runtime preset constants."
+---
+
+The `border-beam` package exports several TypeScript types alongside the component. All types are available as named imports.
+
+```typescript
+import type {
+  BorderBeamProps,
+  BorderBeamSize,
+  BorderBeamTheme,
+  BorderBeamColorVariant,
+  SizeConfig,
+  ThemeColors,
+} from 'border-beam';
+```
+
+## BorderBeamSize
+
+```typescript
+type BorderBeamSize = 'sm' | 'md' | 'line';
+```
+
+Controls the size and style preset of the beam effect. See the [size presets guide](/customization/sizes) for details on each option.
+
+## BorderBeamTheme
+
+```typescript
+type BorderBeamTheme = 'dark' | 'light' | 'auto';
+```
+
+Controls beam color adaptation for the background. The `auto` value reads `prefers-color-scheme` at runtime. See the [themes guide](/customization/themes).
+
+## BorderBeamColorVariant
+
+```typescript
+type BorderBeamColorVariant = 'colorful' | 'mono' | 'ocean' | 'sunset';
+```
+
+Selects the color palette for the glow effect. See the [color palettes guide](/customization/color-variants).
+
+## BorderBeamProps
+
+The full props interface for the `BorderBeam` component. Extends `Omit<HTMLAttributes<HTMLDivElement>, 'children'>`.
+
+```typescript
+interface BorderBeamProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  children: ReactNode;
+  size?: BorderBeamSize;
+  colorVariant?: BorderBeamColorVariant;
+  theme?: BorderBeamTheme;
+  staticColors?: boolean;
+  duration?: number;
+  active?: boolean;
+  borderRadius?: number;
+  brightness?: number;
+  saturation?: number;
+  hueRange?: number;
+  strength?: number;
+  className?: string;
+  style?: CSSProperties;
+  onActivate?: () => void;
+  onDeactivate?: () => void;
+}
+```
+
+See the [props reference](/api/border-beam-props) for per-prop documentation.
+
+## SizeConfig
+
+Internal configuration shape for size presets. Exported for consumers who want to reference or extend preset values.
+
+```typescript
+interface SizeConfig {
+  borderRadius: number;
+  borderWidth: number;
+  width?: number;
+  height?: number;
+}
+```
+
+The built-in `sizePresets` object maps each size to a `SizeConfig`:
+
+```typescript
+import { sizePresets } from 'border-beam';
+
+// sizePresets.sm  => { borderRadius: 18, borderWidth: 1, width: 70, height: 36 }
+// sizePresets.md  => { borderRadius: 16, borderWidth: 1 }
+// sizePresets.line => { borderRadius: 16, borderWidth: 1 }
+```
+
+## ThemeColors
+
+Internal configuration shape for per-size per-theme opacity and shadow values.
+
+```typescript
+interface ThemeColors {
+  strokeOpacity: number;
+  innerOpacity: number;
+  bloomOpacity: number;
+  innerShadow: string;
+  saturation: number;
+}
+```
+
+Access via `sizeThemePresets`:
+
+```typescript
+import { sizeThemePresets } from 'border-beam';
+
+// sizeThemePresets.md.dark
+// => { strokeOpacity: 0.48, innerOpacity: 0.7, bloomOpacity: 0.8,
+//      innerShadow: 'rgba(255, 255, 255, 0.27)', saturation: 1.2 }
+
+// sizeThemePresets.md.light
+// => { strokeOpacity: 0.33, innerOpacity: 0.46, bloomOpacity: 0.54,
+//      innerShadow: 'rgba(0, 0, 0, 0.14)', saturation: 0.96 }
+```
+
+<Note>
+`themeColors` is a deprecated export that maps to `sizeThemePresets.md`. Use `sizeThemePresets` directly for new code.
+</Note>

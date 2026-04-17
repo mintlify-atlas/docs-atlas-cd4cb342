@@ -1,0 +1,39 @@
+---
+title: "Border Beam browser support and CSS @property requirements"
+description: "Border Beam requires CSS @property support for GPU-accelerated animations. Supported in Chrome 85+, Safari 15.4+, and Firefox 128+."
+---
+
+Border Beam uses the CSS `@property` Houdini API to animate custom properties (such as `--beam-angle-{id}` and `--beam-opacity-{id}`) smoothly on the GPU. Without `@property` support, the beam will not animate — the component renders without errors but the effect is invisible.
+
+## Supported browsers
+
+| Browser | Minimum version |
+|---------|----------------|
+| Chrome / Edge | 85+ |
+| Safari | 15.4+ |
+| Firefox | 128+ |
+| IE / Legacy Edge | Not supported |
+
+<Warning>
+CSS `@property` is the hard requirement. Browsers that do not support it will silently skip the animation — no errors will be thrown, but the beam effect will not appear.
+</Warning>
+
+## Feature detection
+
+You can detect `@property` support at runtime to conditionally render the component:
+
+```tsx
+const supportsBeam =
+  typeof CSS !== 'undefined' && typeof CSS.registerProperty === 'function';
+
+function MaybeBeam({ children }) {
+  if (!supportsBeam) return <>{children}</>;
+  return <BorderBeam>{children}</BorderBeam>;
+}
+```
+
+## Other requirements
+
+- **React 18+** — required as a peer dependency
+- **Modern bundler** — the package ships as ESM (`"type": "module"`) with a CJS fallback; any Vite, Next.js, or CRA setup will handle this automatically
+- **No polyfills needed** — CSS `@property` cannot be polyfilled; feature-detect and degrade gracefully instead

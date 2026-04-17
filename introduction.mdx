@@ -1,0 +1,61 @@
+---
+title: "Border Beam: animated glow border effect for React"
+description: "Animated border glow component for React with zero dependencies. GPU-accelerated via CSS @property, three size presets, four palettes, and theme modes."
+---
+
+Border Beam wraps any React element and overlays a smooth animated glow beam that travels around its border. It ships with three size presets, four color palettes, and dark/light/auto theme modes. All effect layers use `pointer-events: none` and CSS `@property` for GPU-accelerated animations — so they never affect layout, interaction, or accessibility.
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install via npm, yarn, or pnpm and import the component.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Add a working animated border beam in under a minute.
+  </Card>
+  <Card title="Size presets" icon="ruler" href="/customization/sizes">
+    Choose between `sm`, `md`, and `line` presets to match any element.
+  </Card>
+  <Card title="API reference" icon="code" href="/api/border-beam-props">
+    Full prop reference for `BorderBeam` and all exported types.
+  </Card>
+</CardGroup>
+
+## Key features
+
+**Size presets** — Three built-in presets control glow intensity and animation style. `md` renders a full border glow around cards, `sm` produces a compact glow for icon buttons, and `line` renders a bottom-only traveling glow for search bars and inputs.
+
+**Color palettes** — Four palettes cover common design tones: `colorful` (rainbow spectrum, default), `mono` (grayscale), `ocean` (blue–purple), and `sunset` (orange–yellow–red). All palettes except `mono` animate through a continuous hue-shift cycle.
+
+**Theme modes** — The `theme` prop adapts beam colors for dark or light backgrounds. Set `theme="auto"` to read the user's `prefers-color-scheme` preference automatically.
+
+**Zero dependencies** — `border-beam` has no runtime dependencies beyond React itself. The peer dependency requirement is React 18+.
+
+**GPU-accelerated animations** — All animations use the CSS `@property` API, which registers custom properties with a type and syntax so the browser can interpolate them on the GPU. This keeps animation entirely off the main thread with no layout impact.
+
+## How it works
+
+`BorderBeam` renders a wrapper `<div>` with three purely decorative overlay layers:
+
+- **`::after`** — the beam stroke, implemented as a conic gradient masked to the border path.
+- **`::before`** — an inner glow layer that softens the beam edge.
+- **`[data-beam-bloom]`** — a child `<div>` that renders the outer bloom halo.
+
+All three layers are absolutely positioned with `pointer-events: none`. The `strength` prop maps to a `--beam-strength` CSS custom property that scales the opacity of these layers only, leaving the wrapped content untouched.
+
+The component auto-detects the `border-radius` of its first child element via `getComputedStyle` and a `MutationObserver`, so you rarely need to pass `borderRadius` manually.
+
+The `active` prop controls play/pause with smooth fade transitions. When `active` changes to `false`, the component triggers a CSS fade-out animation and calls `onDeactivate` once it completes.
+
+## Browser requirements
+
+Border Beam requires CSS `@property` support for animations to run:
+
+| Browser | Minimum version |
+|---------|----------------|
+| Chrome / Edge | 85+ |
+| Safari | 15.4+ |
+| Firefox | 128+ |
+
+<Info>
+  In browsers that do not support CSS `@property`, the component renders without error but animations will not play. No polyfill is required for graceful degradation.
+</Info>

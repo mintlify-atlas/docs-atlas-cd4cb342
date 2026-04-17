@@ -1,0 +1,80 @@
+---
+title: "Controlling Border Beam animation with the active prop"
+description: "Use the active prop and onActivate/onDeactivate callbacks to toggle, fade, and sequence the beam animation in your React components."
+---
+
+Border Beam's animation is fully controllable through the `active` prop and two lifecycle callbacks. When `active` toggles to `false`, the beam fades out over 0.5 seconds; toggling back to `true` fades it in over 0.6 seconds. The component internally manages `isActive` and `isFading` states to ensure smooth transitions.
+
+<Steps>
+  <Step title="Toggle the beam on and off">
+```tsx
+import { useState } from 'react';
+import { BorderBeam } from 'border-beam';
+
+function ToggleDemo() {
+  const [active, setActive] = useState(true);
+
+  return (
+    <>
+      <BorderBeam active={active}>
+        <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+          Content
+        </div>
+      </BorderBeam>
+      <button onClick={() => setActive(a => !a)}>
+        {active ? 'Pause beam' : 'Play beam'}
+      </button>
+    </>
+  );
+}
+```
+  </Step>
+  <Step title="Trigger on hover">
+```tsx
+function HoverBeam() {
+  const [active, setActive] = useState(false);
+
+  return (
+    <BorderBeam active={active}>
+      <div
+        onMouseEnter={() => setActive(true)}
+        onMouseLeave={() => setActive(false)}
+        style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}
+      >
+        Hover me
+      </div>
+    </BorderBeam>
+  );
+}
+```
+  </Step>
+  <Step title="React to lifecycle callbacks">
+```tsx
+<BorderBeam
+  active={active}
+  onActivate={() => console.log('Beam faded in')}
+  onDeactivate={() => console.log('Beam faded out')}
+>
+  <Card />
+</BorderBeam>
+```
+  </Step>
+</Steps>
+
+<Note>
+Fade-in takes **0.6 seconds** and fade-out takes **0.5 seconds**. These durations are fixed. The `duration` prop controls the beam's rotation/travel speed, not the fade timing.
+</Note>
+
+The `duration` prop sets how fast the beam travels around the element — default is `1.96` seconds for `sm` and `md` sizes, and `2.4` seconds for the `line` variant.
+
+```tsx
+// Faster spin
+<BorderBeam duration={1.2}>
+  <Card />
+</BorderBeam>
+
+// Slower, more subtle
+<BorderBeam duration={4}>
+  <Card />
+</BorderBeam>
+```

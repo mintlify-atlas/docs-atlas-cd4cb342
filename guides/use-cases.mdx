@@ -1,0 +1,86 @@
+---
+title: "Border Beam use cases: cards, buttons, and search bars"
+description: "Practical examples showing Border Beam applied to feature cards, CTA sections, icon buttons, search bars, and hover-triggered interactions."
+---
+
+Border Beam works on any element that accepts children. This page shows common UI patterns where the animated glow border adds visual polish without affecting layout or interaction.
+
+<Tabs>
+  <Tab title="Feature card">
+```tsx
+import { BorderBeam } from 'border-beam';
+
+function FeatureCard() {
+  return (
+    <BorderBeam size="md" colorVariant="colorful">
+      <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+        <h3>Feature title</h3>
+        <p>Feature description goes here.</p>
+      </div>
+    </BorderBeam>
+  );
+}
+```
+  </Tab>
+  <Tab title="CTA / hero">
+```tsx
+<BorderBeam size="md" colorVariant="ocean" theme="dark">
+  <div style={{ padding: 48, borderRadius: 16, background: '#0f172a' }}>
+    <h2>Get started today</h2>
+    <button>Sign up free</button>
+  </div>
+</BorderBeam>
+```
+  </Tab>
+  <Tab title="Icon button">
+```tsx
+// size="sm" is tuned for small elements: width 70px, height 36px
+<BorderBeam size="sm" colorVariant="colorful">
+  <button style={{ width: 70, height: 36, borderRadius: 18 }}>
+    <svg>...</svg>
+  </button>
+</BorderBeam>
+```
+  </Tab>
+  <Tab title="Search bar">
+```tsx
+// size="line" renders a bottom-only traveling glow
+<BorderBeam size="line" colorVariant="colorful" theme="dark">
+  <input
+    type="search"
+    placeholder="Search..."
+    style={{ width: '100%', borderRadius: 16, padding: '12px 16px' }}
+  />
+</BorderBeam>
+```
+  </Tab>
+  <Tab title="Hover trigger">
+```tsx
+import { useState } from 'react';
+import { BorderBeam } from 'border-beam';
+
+function HoverCard() {
+  const [active, setActive] = useState(false);
+
+  return (
+    <BorderBeam
+      active={active}
+      onDeactivate={() => console.log('beam faded out')}
+    >
+      <div
+        onMouseEnter={() => setActive(true)}
+        onMouseLeave={() => setActive(false)}
+        style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}
+      >
+        Hover over me
+      </div>
+    </BorderBeam>
+  );
+}
+```
+  </Tab>
+</Tabs>
+
+<Tip>
+Use `strength` to reduce beam intensity on subtle UI elements. A value of `0.4`–`0.6` is effective for secondary cards that shouldn't compete with primary CTAs.
+</Tip>

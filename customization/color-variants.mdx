@@ -1,0 +1,144 @@
+---
+title: "Border Beam color palettes: colorful, mono, ocean, sunset"
+description: "Four Border Beam color palettes — colorful, mono, ocean, and sunset — covering rainbow, grayscale, blue-purple, and warm tones with animated hue-shift cycling."
+---
+
+Border Beam provides four color palettes through the `colorVariant` prop. Three of them — `colorful`, `ocean`, and `sunset` — continuously animate through a hue-shift cycle by default. The fourth, `mono`, renders in a fixed grayscale and disables hue-shift automatically. You can stop hue-shifting on any palette by setting `staticColors={true}`.
+
+## colorful — rainbow spectrum (default)
+
+`colorful` is the default palette. It renders the beam using a full-spectrum mix of red, blue, green, teal, purple, orange, and pink gradients, and animates continuously through a hue-shift cycle so the palette appears to breathe.
+
+```tsx
+import { BorderBeam } from 'border-beam';
+
+function Example() {
+  return (
+    <BorderBeam colorVariant="colorful">
+      <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+        Content
+      </div>
+    </BorderBeam>
+  );
+}
+```
+
+<Tip>
+  `colorVariant="colorful"` is the default, so you can omit the prop entirely to get the rainbow palette.
+</Tip>
+
+## mono — monochromatic grayscale
+
+`mono` renders the beam using neutral gray tones. Unlike the other palettes, `mono` automatically forces `staticColors` to `true` — the hue-shift animation is always disabled regardless of any value you pass for `staticColors`. This is enforced internally:
+
+```tsx
+// staticColors is forced to true for mono — passing false has no effect
+const finalStaticColors = colorVariant === 'mono' ? true : staticColors;
+```
+
+Additionally, `mono` applies a `0.5×` opacity multiplier across all beam layers to prevent the neutral gradients from appearing too harsh.
+
+```tsx
+import { BorderBeam } from 'border-beam';
+
+function Example() {
+  return (
+    <BorderBeam colorVariant="mono">
+      <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+        Content
+      </div>
+    </BorderBeam>
+  );
+}
+```
+
+## ocean — blue and purple tones
+
+`ocean` uses a palette of deep blues and purples. It animates through a hue-shift cycle like `colorful`, but the shift stays within the cool end of the spectrum.
+
+```tsx
+import { BorderBeam } from 'border-beam';
+
+function Example() {
+  return (
+    <BorderBeam colorVariant="ocean">
+      <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+        Content
+      </div>
+    </BorderBeam>
+  );
+}
+```
+
+## sunset — warm orange, yellow, and red tones
+
+`sunset` uses a warm palette of oranges, yellows, and reds. It animates through a hue-shift cycle like `colorful`, keeping the rotation within the warm end of the spectrum.
+
+```tsx
+import { BorderBeam } from 'border-beam';
+
+function Example() {
+  return (
+    <BorderBeam colorVariant="sunset">
+      <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+        Content
+      </div>
+    </BorderBeam>
+  );
+}
+```
+
+## Comparing palettes side by side
+
+<Tabs>
+  <Tab title="colorful">
+    ```tsx
+    <BorderBeam colorVariant="colorful">
+      <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+        Content
+      </div>
+    </BorderBeam>
+    ```
+  </Tab>
+  <Tab title="mono">
+    ```tsx
+    <BorderBeam colorVariant="mono">
+      <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+        Content
+      </div>
+    </BorderBeam>
+    ```
+  </Tab>
+  <Tab title="ocean">
+    ```tsx
+    <BorderBeam colorVariant="ocean">
+      <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+        Content
+      </div>
+    </BorderBeam>
+    ```
+  </Tab>
+  <Tab title="sunset">
+    ```tsx
+    <BorderBeam colorVariant="sunset">
+      <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+        Content
+      </div>
+    </BorderBeam>
+    ```
+  </Tab>
+</Tabs>
+
+## Disabling hue-shift animation
+
+All palettes except `mono` animate through a 12-second hue-shift cycle by default. Set `staticColors={true}` to lock the palette at its base colors with no hue rotation:
+
+```tsx
+<BorderBeam colorVariant="ocean" staticColors={true}>
+  <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+    Content
+  </div>
+</BorderBeam>
+```
+
+The hue-shift range is controlled by the `hueRange` prop (default `30` degrees). Reducing it narrows how far the palette rotates without disabling animation entirely. See [Advanced props](/customization/advanced-props) for details on `hueRange`, `staticColors`, and other fine-tuning options.

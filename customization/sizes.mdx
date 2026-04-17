@@ -1,0 +1,138 @@
+---
+title: "Border Beam size presets: sm, md, and line variants"
+description: "Three built-in size presets control the glow style and animation behavior. Use sm for buttons, md for cards, and line for search bars and inputs."
+---
+
+Border Beam ships with three size presets — `sm`, `md`, and `line` — each tuned for a different element class. Passing a `size` prop selects a preset that sets the border radius, border width, and in the case of `sm`, fixed dimensions for the glow layer. The `line` preset is a distinct animation mode: instead of traveling around the full border, the glow rides along only the bottom edge.
+
+## sm — compact glow for small elements
+
+The `sm` preset is sized for icon buttons and small interactive elements. It uses a fixed glow area of `70 × 36 px` with a `borderRadius` of `18 px` and a `borderWidth` of `1 px`, producing a compact arc that follows the short perimeter of the element.
+
+```tsx
+import { BorderBeam } from 'border-beam';
+
+function IconButton() {
+  return (
+    <BorderBeam size="sm">
+      <button style={{ padding: '8px 16px', borderRadius: 18, background: '#1d1d1d' }}>
+        Save
+      </button>
+    </BorderBeam>
+  );
+}
+```
+
+| Property | Value |
+|----------|-------|
+| `borderRadius` | `18 px` |
+| `borderWidth` | `1 px` |
+| `width` | `70 px` |
+| `height` | `36 px` |
+| Default `duration` | `1.96 s` |
+
+## md — full border glow for cards (default)
+
+The `md` preset is the default. It renders the animated beam along the full perimeter of the wrapped element, making it the right choice for cards, modals, panels, and other mid-sized containers. It uses a `borderRadius` of `16 px` and a `borderWidth` of `1 px`. No fixed width or height is applied — the glow expands to fit the child element.
+
+```tsx
+import { BorderBeam } from 'border-beam';
+
+function Card() {
+  return (
+    <BorderBeam size="md">
+      <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+        Card content
+      </div>
+    </BorderBeam>
+  );
+}
+```
+
+| Property | Value |
+|----------|-------|
+| `borderRadius` | `16 px` |
+| `borderWidth` | `1 px` |
+| Default `duration` | `1.96 s` |
+
+<Tip>
+  `size="md"` is the default, so you can omit the prop entirely when wrapping card-sized elements.
+</Tip>
+
+## line — bottom-only traveling glow
+
+The `line` preset renders a glow that travels along only the bottom edge of the element, pairing with breathe and spike sub-animations to create a pulsing highlight. It is designed for search bars, text inputs, and any full-width element where a bottom border accent suits the design. It uses the same `borderRadius` of `16 px` and `borderWidth` of `1 px` as `md`, but the animation runs at a slower default duration of `2.4 s`.
+
+```tsx
+import { BorderBeam } from 'border-beam';
+
+function SearchBar() {
+  return (
+    <BorderBeam size="line">
+      <input
+        type="search"
+        placeholder="Search…"
+        style={{ width: '100%', padding: '10px 16px', borderRadius: 16, background: '#1d1d1d' }}
+      />
+    </BorderBeam>
+  );
+}
+```
+
+| Property | Value |
+|----------|-------|
+| `borderRadius` | `16 px` |
+| `borderWidth` | `1 px` |
+| Default `duration` | `2.4 s` |
+
+<Note>
+  The `line` preset automatically caps `hueRange` to `13` degrees. Any value you pass above `13` is silently clamped. This keeps the hue-shift subtle enough to complement the spike and breathe sub-animations without creating a strobing effect.
+</Note>
+
+## Comparing presets side by side
+
+<Tabs>
+  <Tab title="sm">
+    ```tsx
+    <BorderBeam size="sm">
+      <button style={{ padding: '8px 16px', borderRadius: 18, background: '#1d1d1d' }}>
+        Save
+      </button>
+    </BorderBeam>
+    ```
+  </Tab>
+  <Tab title="md">
+    ```tsx
+    <BorderBeam size="md">
+      <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+        Card content
+      </div>
+    </BorderBeam>
+    ```
+  </Tab>
+  <Tab title="line">
+    ```tsx
+    <BorderBeam size="line">
+      <input
+        type="search"
+        placeholder="Search…"
+        style={{ width: '100%', padding: '10px 16px', borderRadius: 16, background: '#1d1d1d' }}
+      />
+    </BorderBeam>
+    ```
+  </Tab>
+</Tabs>
+
+## Overriding the border radius
+
+Each preset has a default `borderRadius`, but the component auto-detects the first child's `border-radius` via `getComputedStyle`. If detection succeeds, that value takes precedence over the preset default. You can also pass `borderRadius` explicitly to override both:
+
+```tsx
+<BorderBeam size="sm" borderRadius={24}>
+  <button style={{ padding: '8px 16px', borderRadius: 24, background: '#1d1d1d' }}>
+    Save
+  </button>
+</BorderBeam>
+```
+
+For more detail on border radius overrides and other fine-tuning options, see [Advanced props](/customization/advanced-props).

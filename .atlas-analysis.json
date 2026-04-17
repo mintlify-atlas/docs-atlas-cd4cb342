@@ -1,0 +1,76 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "Border Beam",
+  "projectDescription": "A lightweight React component that adds a GPU-accelerated animated glow beam traveling around the border of any element.",
+  "theme": "willow",
+  "primaryColor": "#4c51c1",
+  "lightColor": "#6b167e",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "installation", "quickstart"]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/sizes",
+              "customization/color-variants",
+              "customization/themes",
+              "customization/advanced-props"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/use-cases",
+              "guides/animation-control",
+              "guides/accessibility",
+              "guides/browser-support"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "API",
+            "pages": [
+              "api/border-beam-props",
+              "api/types"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Animated traveling glow beam around any element border",
+    "Three size presets: sm (buttons), md (cards), line (search bars / bottom-only glow)",
+    "Four color palettes: colorful, mono, ocean, sunset with hue-shift animation",
+    "Dark, light, and auto theme modes that adapt beam colors to background",
+    "Strength and opacity control without affecting wrapped content",
+    "Smooth fade-in/fade-out with active/onActivate/onDeactivate lifecycle callbacks",
+    "Auto-detects child border-radius via MutationObserver",
+    "GPU-accelerated via CSS @property and conic-gradient masking",
+    "Zero runtime dependencies — peer deps only (React 18+)",
+    "ESM + CJS dual build with TypeScript declarations"
+  ],
+  "publicApiSurface": [
+    "BorderBeam (default and named export)",
+    "BorderBeamProps",
+    "BorderBeamSize ('sm' | 'md' | 'line')",
+    "BorderBeamTheme ('dark' | 'light' | 'auto')",
+    "BorderBeamColorVariant ('colorful' | 'mono' | 'ocean' | 'sunset')",
+    "SizeConfig",
+    "ThemeColors",
+    "sizePresets",
+    "sizeThemePresets",
+    "themeColors (deprecated)"
+  ]
+}

@@ -1,0 +1,43 @@
+---
+title: "Border Beam accessibility: motion, focus, and screen readers"
+description: "Border Beam's decorative layers use pointer-events: none and never affect keyboard navigation, focus order, or screen reader output."
+---
+
+Border Beam is a purely decorative effect. Its three rendering layers — the beam stroke (`::after`), inner glow (`::before`), and bloom div (`[data-beam-bloom]`) — are all absolutely positioned with `pointer-events: none`, meaning they never intercept mouse events, keyboard focus, or assistive technology interactions.
+
+## What Border Beam does not affect
+
+- **Keyboard navigation**: Decorative layers are not focusable and do not appear in the tab order.
+- **Screen readers**: No `aria` attributes are added. The effect layers contain no text or semantic content.
+- **Click/touch events**: `pointer-events: none` on all effect layers ensures your wrapped content receives all interactions normally.
+
+## prefers-reduced-motion
+
+Border Beam does not internally handle `prefers-reduced-motion`. If your users have requested reduced motion at the OS level, you should disable the beam using the `active` prop.
+
+```tsx
+import { useEffect, useState } from 'react';
+import { BorderBeam } from 'border-beam';
+
+function AccessibleBeam({ children }) {
+  const [active, setActive] = useState(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setActive(!mq.matches);
+    const handler = (e) => setActive(!e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  return <BorderBeam active={active}>{children}</BorderBeam>;
+}
+```
+
+<Warning>
+The component does **not** automatically disable itself when `prefers-reduced-motion: reduce` is set. Always handle this in consuming components for motion-sensitive applications.
+</Warning>
+
+<Tip>
+You can also use `strength={0}` to make the beam fully transparent while keeping it mounted, or simply not render the `BorderBeam` wrapper when reduced motion is preferred.
+</Tip>

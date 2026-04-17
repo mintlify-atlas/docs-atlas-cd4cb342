@@ -1,0 +1,113 @@
+---
+title: "Border Beam themes: dark, light, and auto mode explained"
+description: "Three theme modes — dark, light, and auto — tune beam opacity, glow color, and bloom intensity so the effect reads clearly on any background color."
+---
+
+The `theme` prop tells Border Beam whether your element sits on a dark or light background. Each theme mode applies a different set of opacity values for the stroke, inner glow, and bloom layers, and switches between a white-tinted or shadow-tinted beam. The default is `dark`. Setting `theme="auto"` reads the user's system preference and updates live when they change it.
+
+## dark — optimized for dark backgrounds (default)
+
+The `dark` theme uses white-tinted beam layers and higher bloom opacity, so the glow stands out against dark surfaces. It is the default value and requires no explicit prop.
+
+```tsx
+import { BorderBeam } from 'border-beam';
+
+function Card() {
+  return (
+    <BorderBeam theme="dark">
+      <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+        Content on a dark background
+      </div>
+    </BorderBeam>
+  );
+}
+```
+
+## light — optimized for light backgrounds
+
+The `light` theme switches the beam stroke to darker, shadow-tinted tones and lowers the bloom and stroke opacity so the effect remains visible without washing out against a light surface.
+
+```tsx
+import { BorderBeam } from 'border-beam';
+
+function Card() {
+  return (
+    <BorderBeam theme="light">
+      <div style={{ padding: 32, borderRadius: 16, background: '#f5f5f5' }}>
+        Content on a light background
+      </div>
+    </BorderBeam>
+  );
+}
+```
+
+## auto — follows the system color scheme
+
+The `auto` theme reads `prefers-color-scheme` via `window.matchMedia` and renders the appropriate `dark` or `light` beam. It attaches a `change` event listener internally through the `useSystemTheme` hook, so the beam updates live when the user switches their OS color scheme — no page reload required.
+
+```tsx
+import { BorderBeam } from 'border-beam';
+
+function Card() {
+  return (
+    <BorderBeam theme="auto">
+      <div style={{ padding: 32, borderRadius: 16, background: 'var(--surface)' }}>
+        Content that adapts to the system theme
+      </div>
+    </BorderBeam>
+  );
+}
+```
+
+<Note>
+  The `auto` theme listens for system preference changes — it will update live when the user switches their OS color scheme.
+</Note>
+
+## Comparing theme modes side by side
+
+<Tabs>
+  <Tab title="dark">
+    ```tsx
+    <BorderBeam theme="dark">
+      <div style={{ padding: 32, borderRadius: 16, background: '#1d1d1d' }}>
+        Dark background
+      </div>
+    </BorderBeam>
+    ```
+  </Tab>
+  <Tab title="light">
+    ```tsx
+    <BorderBeam theme="light">
+      <div style={{ padding: 32, borderRadius: 16, background: '#f5f5f5' }}>
+        Light background
+      </div>
+    </BorderBeam>
+    ```
+  </Tab>
+  <Tab title="auto">
+    ```tsx
+    <BorderBeam theme="auto">
+      <div style={{ padding: 32, borderRadius: 16, background: 'var(--surface)' }}>
+        System-adaptive background
+      </div>
+    </BorderBeam>
+    ```
+  </Tab>
+</Tabs>
+
+## Opacity values per size and theme
+
+Each size preset has its own tuned opacity values for the stroke, inner glow, and bloom layers. The table below shows the exact values used at runtime, sourced from `sizeThemePresets` in `styles.ts`.
+
+| Size | Theme | `strokeOpacity` | `innerOpacity` | `bloomOpacity` |
+|------|-------|-----------------|----------------|----------------|
+| `sm` | `dark` | `0.48` | `0.70` | `0.80` |
+| `sm` | `light` | `0.33` | `0.46` | `0.54` |
+| `md` | `dark` | `0.48` | `0.70` | `0.80` |
+| `md` | `light` | `0.33` | `0.46` | `0.54` |
+| `line` | `dark` | `0.72` | `0.70` | `0.80` |
+| `line` | `light` | `0.72` | `0.70` | `0.80` |
+
+The `line` preset uses the same opacity values for both `dark` and `light` because the bottom-edge glow reads consistently across background types. `sm` and `md` use lower values on `light` to prevent the bloom from overpowering a light surface.
+
+The `saturation` value also varies by size and theme. `sm` and `md` use `1.2` in dark mode and `0.96` in light mode. `line` uses `1.2` in both modes. These are the defaults — you can override them with the `saturation` prop. See [Advanced props](/customization/advanced-props) for details.
